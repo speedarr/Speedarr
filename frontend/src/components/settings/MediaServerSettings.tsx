@@ -17,8 +17,6 @@ import { useUnsavedChanges } from '@/hooks/useUnsavedChanges';
 import { useSettingsTab } from '@/hooks/useSettingsTab';
 import { MediaServer } from '@/types';
 
-// Plex, Emby, and Jellyfin are user-selectable.
-// `help` is a link (Plex) OR plain instruction text (Emby/Jellyfin — no reliable doc URL).
 type ServerTypeInfo = {
   name: string;
   color: string;
@@ -27,7 +25,7 @@ type ServerTypeInfo = {
   help: { label: string; url: string } | { text: string };
 };
 
-const SERVER_TYPES: Record<'plex' | 'emby' | 'jellyfin', ServerTypeInfo> = {
+const SERVER_TYPES: Record<MediaServer['type'], ServerTypeInfo> = {
   plex: {
     name: 'Plex',
     color: '#e5a00d',
@@ -49,6 +47,13 @@ const SERVER_TYPES: Record<'plex' | 'emby' | 'jellyfin', ServerTypeInfo> = {
     defaultUrl: 'http://192.168.1.100:8096',
     help: { text: 'Create one in Jellyfin: Dashboard → Advanced → API Keys' },
   },
+  silo: {
+    name: 'Silo',
+    color: '#8b5cf6',
+    auth: 'api_key',
+    defaultUrl: 'http://192.168.1.100:8090',
+    help: { text: 'Use the native Silo server URL and an administrator account API key with the admin:monitor:read scope.' },
+  },
 };
 
 const MediaServerCard: React.FC<{
@@ -64,7 +69,6 @@ const MediaServerCard: React.FC<{
   const typeInfo = SERVER_TYPES[server.type as keyof typeof SERVER_TYPES];
   const update = (field: keyof MediaServer, value: any) => onUpdate({ ...server, [field]: value });
 
-  // Plex renders a clickable help link; Emby/Jellyfin render plain instruction text.
   const helpNode = typeInfo?.help ? (
     'url' in typeInfo.help ? (
       <p className="text-sm text-muted-foreground flex items-center gap-1">
@@ -249,7 +253,7 @@ export const MediaServerSettings: React.FC = () => {
           <div className="flex items-center justify-between">
             <div>
               <CardTitle>Media Servers</CardTitle>
-              <CardDescription>Configure Plex, Emby, or Jellyfin servers for stream detection. All servers' streams combine into one bandwidth pool.</CardDescription>
+              <CardDescription>Configure Plex, Emby, Jellyfin, or Silo servers for stream detection. All servers' streams combine into one bandwidth pool.</CardDescription>
             </div>
             <Select value="" onValueChange={handleAdd}>
               <SelectTrigger className="w-[200px]"><Plus className="h-4 w-4 mr-2" /><SelectValue placeholder="Add Media Server" /></SelectTrigger>

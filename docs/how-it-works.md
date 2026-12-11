@@ -24,7 +24,9 @@ Whether a stream is LAN or WAN is decided per server, in this order:
 
 On top of that, the server's own verdict wins: if Plex flags a session as local — or Emby or Jellyfin report one as local, which they do less often — Speedarr believes it.
 
-You can point Speedarr at as many media servers as you like, in any mix, and their streams all land in the same pool. The throttling math treats Emby and Jellyfin exactly like Plex. The one real difference is on the dashboard: the measured-bandwidth figure comes from a Plex Pass endpoint that Emby and Jellyfin have no equivalent for, so their streams show a bitrate but no measured throughput.
+For Silo, a manual LAN network override takes precedence when a client IP is available. Otherwise Speedarr uses Silo's reported session location, falling back to private IP ranges if Silo doesn't report it.
+
+You can point Speedarr at as many media servers as you like, in any mix, and their streams all land in the same pool. The throttling math treats Emby, Jellyfin, and Silo like Plex. The dashboard's measured-bandwidth figure comes from a Plex Pass endpoint; the other adapters report stream bitrates rather than measured throughput.
 
 ## How much a stream reserves
 

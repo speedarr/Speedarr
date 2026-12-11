@@ -3,12 +3,14 @@ from app.clients.base_media_server import BaseMediaServer
 from app.clients.plex import PlexClient
 from app.clients.emby import EmbyServer
 from app.clients.jellyfin import JellyfinServer
+from app.clients.silo import SiloServer
 from app.config import MediaServerConfig
 
 _REGISTRY = {
     "plex": PlexClient,
     "emby": EmbyServer,
     "jellyfin": JellyfinServer,
+    "silo": SiloServer,
 }
 
 

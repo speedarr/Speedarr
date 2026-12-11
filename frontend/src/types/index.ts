@@ -31,12 +31,14 @@ export interface ActiveStream {
   is_lan?: boolean;
   server_id?: string;
   server_name?: string;
-  server_type?: 'plex' | 'emby' | 'jellyfin';
+  server_type?: MediaServerType;
 }
+
+export type MediaServerType = 'plex' | 'emby' | 'jellyfin' | 'silo';
 
 export interface MediaServer {
   id: string;
-  type: 'plex' | 'emby' | 'jellyfin';
+  type: MediaServerType;
   name: string;
   enabled: boolean;
   url: string;

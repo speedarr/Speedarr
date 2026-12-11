@@ -4,7 +4,7 @@
 
 ## What you need
 
-A media server: Plex, Emby or Jellyfin. And at least one download client: qBittorrent, SABnzbd, NZBGet, Transmission, or Deluge.
+A media server: Plex, Emby, Jellyfin, or Silo. And at least one download client: qBittorrent, SABnzbd, NZBGet, Transmission, or Deluge.
 
 ## Docker
 
@@ -142,7 +142,7 @@ Open Speedarr in your browser. The first screen asks you to create an admin acco
 The wizard has seven steps:
 
 1. **Welcome** — an intro screen, nothing to fill in.
-2. **Media Servers** (required) — add one or more media servers. Each needs a Server URL and either an X-Plex-Token (Plex) or an API Key (Emby/Jellyfin). Test Connection checks each one. Each card has a Display Name, prefilled with the server type and numbered for a second one of the same type (Plex, Plex 2). LAN stream handling isn't set here — that's Settings-only.
+2. **Media Servers** (required) — add one or more media servers. Each needs a Server URL and either an X-Plex-Token (Plex) or an API Key (Emby, Jellyfin, or Silo). Test Connection checks each one. Each card has a Display Name, prefilled with the server type and numbered for a second one of the same type (Plex, Plex 2). LAN stream handling isn't set here — that's Settings-only.
 3. **Download Client** (required) — add at least one download client. Each needs a Server URL and the auth that client type wants: Username + Password for qBittorrent, NZBGet, and Transmission; an API Key for SABnzbd; a Password only for Deluge. Each card shows that client's own speed units next to Speedarr's Mbps, and has a Display Name too, prefilled with the client type and numbered for a second one of the same type (qBittorrent, qBittorrent 2).
 4. **Bandwidth** (required) — enter your total download and upload limits, in Mbps, 10–20% under your real line speed. If you added two or more clients, you'll also set how to split bandwidth between them. Protocol overhead and the download reserve percentage aren't set here — Settings-only.
 5. **SNMP** (optional) — skip it if you don't use it.
@@ -164,6 +164,10 @@ Plex also has a support article on this: [How to find your X-Plex-Token](https:/
 **Emby and Jellyfin**
 
 Dashboard → Advanced → API Keys.
+
+**Silo**
+
+Use the native Silo base URL as seen from Speedarr (for example `http://192.168.1.100:8090` with the default published Docker port), not Silo's Jellyfin-compatible endpoint. Create an API key on a Silo administrator account with the read-only [`admin:monitor:read` scope](https://github.com/Silo-Server/silo-server/blob/main/docs/api-keys-api.md#monitoring-and-session-control-scopes). Speedarr uses the native v2 sessions endpoint for both Test Connection and playback polling.
 
 **SABnzbd**
 

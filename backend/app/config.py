@@ -42,11 +42,11 @@ class MediaServerConfig(BaseModel):
     """Unified media server configuration supporting multiple server types."""
     id: str = Field(default_factory=lambda: str(uuid.uuid4()), description="Stable unique id (not derived from URL)")
     name: str = Field("Plex", description="Display name for this server")
-    type: str = Field("plex", description="Server type: plex, emby, jellyfin")
+    type: str = Field("plex", description="Server type: plex, emby, jellyfin, silo")
     enabled: bool = True
     url: str = Field("", json_schema_extra=ADDRESS)
     token: str = Field("", json_schema_extra=SENSITIVE)        # Plex (X-Plex-Token)
-    api_key: str = Field("", json_schema_extra=SENSITIVE)      # Emby / Jellyfin
+    api_key: str = Field("", json_schema_extra=SENSITIVE)      # Emby / Jellyfin / Silo
     include_lan_streams: bool = Field(
         default=False,
         description="Include LAN streams from this server in bandwidth calculations",

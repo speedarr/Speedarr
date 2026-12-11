@@ -28,6 +28,20 @@ const embyServer = {
 };
 
 describe('MediaServerSettings', () => {
+  it('shows the scoped monitoring API key instructions for a Silo server', async () => {
+    api.getMediaServers.mockResolvedValue({ servers: [{
+      ...embyServer, id: 'silo-1', name: 'Silo', type: 'silo', url: 'http://silo:8090',
+    }] });
+    render(
+      <UnsavedChangesProvider>
+        <MediaServerSettings />
+      </UnsavedChangesProvider>,
+    );
+    fireEvent.click(await screen.findByRole('button', { expanded: false }));
+    expect(screen.getByText(/admin:monitor:read/)).toBeInTheDocument();
+    expect(screen.getByDisplayValue('http://silo:8090')).toBeInTheDocument();
+  });
+
   it('renders an Emby server without an Experimental badge or feedback note', async () => {
     api.getMediaServers.mockResolvedValue({ servers: [embyServer] });
     render(

@@ -3,6 +3,7 @@
  */
 
 import { LucideIcon } from 'lucide-react';
+import type { MediaServerType } from '@/types';
 
 // Download client configuration
 export interface DownloadClientConfig {
@@ -24,10 +25,10 @@ export interface PlexConfig {
   token: string;
 }
 
-// Media server configuration (multi-server: Plex, Emby, Jellyfin)
+// Media server configuration
 export interface MediaServerConfig {
   id: string;
-  type: 'plex' | 'emby' | 'jellyfin';
+  type: MediaServerType;
   name: string;
   enabled: boolean;
   url: string;
