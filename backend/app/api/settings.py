@@ -854,7 +854,7 @@ async def test_connection(
                     message="Failed to connect to SNMP device. Check host, port, and credentials.",
                 )
 
-        elif service in ("emby", "jellyfin"):
+        elif service in ("emby", "jellyfin", "silo"):
             from app.clients.media_server_factory import create_media_server
 
             url = config_data.get("url")
@@ -869,7 +869,7 @@ async def test_connection(
                 if existing and url and not _same_address(url, existing.url):
                     return _pinned("API key")
                 api_key = existing.api_key if existing else None
-                url = url or (existing.url if existing else None)
+                url = existing.url if existing else None
             if not url or not api_key:
                 return TestConnectionResponse(success=False, message="Missing required fields: url and api_key")
             client = create_media_server(MediaServerConfig(
@@ -881,16 +881,18 @@ async def test_connection(
             finally:
                 await client.close()
             if success:
-                # Re-read LocalNetworkSubnets for the live adapter (Emby/Jellyfin). A not-yet-saved server has no live adapter; its refresh happens on save via _reload_services.
+                # Refresh the saved adapter's auto-detected LAN subnets, if supported.
                 live = getattr(request.app.state, "media_servers", {}).get(
                     config_data.get("id")
                 )
                 if live is not None:
                     await live.refresh_lan_subnets()
+            failure = f"Failed to connect to {service.title()}. Check URL and API key."
+            if service == "silo":
+                failure += " Silo requires an administrator's admin:monitor:read API key."
             return TestConnectionResponse(
                 success=success,
-                message=f"Successfully connected to {service.title()}" if success
-                else f"Failed to connect to {service.title()}. Check URL and API key.",
+                message=f"Successfully connected to {service.title()}" if success else failure,
             )
 
         else:

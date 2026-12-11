@@ -1,5 +1,5 @@
 /**
- * MediaServerStep - Configure media server connections (Plex, Emby, Jellyfin)
+ * MediaServerStep - Configure media server connections
  *
  * Supports multiple servers; streams from all servers combine into one bandwidth pool.
  */
@@ -16,7 +16,6 @@ import { apiClient } from '@/api/client';
 import { WizardStepProps, MediaServerConfig } from '../types';
 import { nextDefaultName } from '@/lib/defaultNames';
 
-// Plex, Emby, and Jellyfin are user-selectable.
 type WizardServerTypeInfo = {
   name: string;
   authField: 'token' | 'api_key';
@@ -24,10 +23,11 @@ type WizardServerTypeInfo = {
   defaultUrl: string;
 };
 
-const TYPES: Record<'plex' | 'emby' | 'jellyfin', WizardServerTypeInfo> = {
+const TYPES: Record<MediaServerConfig['type'], WizardServerTypeInfo> = {
   plex: { name: 'Plex', authField: 'token', authLabel: 'X-Plex-Token', defaultUrl: 'http://192.168.1.100:32400' },
   emby: { name: 'Emby', authField: 'api_key', authLabel: 'API Key', defaultUrl: 'http://192.168.1.100:8096' },
   jellyfin: { name: 'Jellyfin', authField: 'api_key', authLabel: 'API Key', defaultUrl: 'http://192.168.1.100:8096' },
+  silo: { name: 'Silo', authField: 'api_key', authLabel: 'API Key', defaultUrl: 'http://192.168.1.100:8090' },
 };
 
 export const MediaServerStep: React.FC<WizardStepProps> = ({ data, onDataChange, showValidation, isLoading }) => {
@@ -78,7 +78,7 @@ export const MediaServerStep: React.FC<WizardStepProps> = ({ data, onDataChange,
       <div className="text-center space-y-2">
         <h2 className="text-xl font-semibold">Connect your media servers</h2>
         <p className="text-sm text-muted-foreground">
-          Add one or more Plex, Emby, or Jellyfin servers. Their streams combine into one bandwidth pool.
+          Add one or more Plex, Emby, Jellyfin, or Silo servers. Their streams combine into one bandwidth pool.
         </p>
       </div>
 
@@ -158,7 +158,9 @@ export const MediaServerStep: React.FC<WizardStepProps> = ({ data, onDataChange,
               />
               {info.authField === 'api_key' && (
                 <p className="text-sm text-muted-foreground">
-                  Create one in {info.name}: Dashboard → Advanced → API Keys
+                  {s.type === 'silo'
+                    ? 'Use the native Silo server URL and an administrator account API key with the admin:monitor:read scope.'
+                    : `Create one in ${info.name}: Dashboard → Advanced → API Keys`}
                 </p>
               )}
             </div>

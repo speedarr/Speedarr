@@ -11,7 +11,7 @@
 <h3 align="center">Smooth streams first, downloads and seeding with what's left</h3>
 
 <p align="center">
-  Speedarr works out what your Plex, Emby or Jellyfin streams need, sets that aside with some headroom, and gives your download clients whatever's left.
+  Speedarr works out what your Plex, Emby, Jellyfin, or Silo streams need, sets that aside with some headroom, and gives your download clients whatever's left.
 </p>
 
 ---
@@ -22,7 +22,7 @@
 
 ## What it does
 
-- Works with Plex, Emby and Jellyfin — point it at as many servers as you like and their streams all land in the same pool
+- Works with Plex, Emby, Jellyfin, and Silo — point it at as many servers as you like and their streams all land in the same pool
 - Throttles **qBittorrent**, **SABnzbd**, **NZBGet**, **Transmission** and **Deluge**
 - Downloads and uploads are handled separately, each with its own total and its own split between clients — the upload split covers the torrent clients, since usenet has nothing to seed
 - Demand-aware allocation — unused share moves to the client that is actually using its bandwidth
@@ -71,8 +71,10 @@ The full walkthroughs with numbers are in [How Speedarr works](docs/how-it-works
 
 ### Prerequisites
 
-- A Plex, Emby or Jellyfin server
+- A Plex, Emby, Jellyfin, or Silo server
 - At least one download client
+
+For **Silo**, select **Silo** in the setup wizard or under Media Servers. See [Silo setup and API keys](docs/install.md#finding-your-token-or-api-key).
 
 ### Unraid
 

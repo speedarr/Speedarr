@@ -68,18 +68,18 @@ Copyable Home Assistant (`rest_command:` YAML) and UnRaid (bash script) snippets
 
 | Setting | Default | What it does |
 |---|---|---|
-| Add Media Server | — | Adds a Plex, Emby or Jellyfin server. |
+| Add Media Server | — | Adds a Plex, Emby, Jellyfin, or Silo server. |
 | Enabled | — | Whether this server is polled. |
 | Display Name | — | Label shown in the UI. |
 | Server URL | — | Address of the media server. |
-| X-Plex-Token / API Key | — | Plex uses X-Plex-Token; Emby and Jellyfin use an API Key. |
+| X-Plex-Token / API Key | — | Plex uses X-Plex-Token; Emby, Jellyfin, and Silo use an API Key. |
 | Include LAN Streams in Bandwidth | Off | Counts this server's LAN streams in bandwidth calculations. When off, only its WAN streams affect limits. See [which streams count](how-it-works.md#which-streams-count). |
 | LAN Networks (override) | — | Comma or newline-separated CIDRs that count as LAN. Leave blank to auto-detect from the media server or use private-IP defaults. |
 | Test Connection | — | Checks the server is reachable. |
 | Remove Server | — | Deletes the server card. |
 | Save All Changes | — | Saves every media server card on the page. |
 
-**Notes:** Saving a media server, or running Test Connection on it, re-reads its LAN subnets — you don't need to restart Speedarr after changing them on the server. On the dashboard, the measured-bandwidth figure comes from a Plex Pass endpoint; Emby and Jellyfin streams show a bitrate but no measured throughput.
+**Notes:** Saving an Emby or Jellyfin server, or running Test Connection on it, re-reads its LAN subnets. Silo reports a location per stream instead. On the dashboard, the measured-bandwidth figure comes from a Plex Pass endpoint; Emby, Jellyfin, and Silo streams show a bitrate but no measured throughput.
 
 ### Download Clients
 

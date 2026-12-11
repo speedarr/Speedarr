@@ -30,6 +30,7 @@ const SERVER_TYPE_COLORS: Record<string, string> = {
   plex: '#e5a00d',
   emby: '#52b54b',
   jellyfin: '#00A4DC',
+  silo: '#8b5cf6',
 };
 
 const getStateIcon = (state: string) => {
